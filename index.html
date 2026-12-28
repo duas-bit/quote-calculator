@@ -532,17 +532,21 @@ select:focus,input:focus {outline:2px solid #ffbc4f;outline-offset:1px}
 </head>
 
 <body>
+<header class="site-masthead">
+  <div class="masthead-inner">
+    <h1 class="masthead-title">dua siddiqui photography</h1>
+    <a class="return-to-website" href="https://duasiddiqui.myportfolio.com/services" target="_top">return to website →</a>
+  </div>
+</header>
 <div class="page">
 
-<header class="intro">
-  <div class="eyebrow">Dua Siddiqui Photography</div>
-  <h1>Let's create your package.</h1>
-  <p>Every celebration and project is different. Choose a package, adjust the details, and explore the options to build a quote that suits your plans.</p>
-  <div class="instructions">Select the options that apply. Your estimated package total will update as you go.</div>
-</header>
+<div class="intro">
+  <p><strong><em>For those who want something a bit more tailored or something simple and ready-made; an option that is uniquely yours.</em></strong></p>
+</div>
 
+<section class="quote-section package-section" aria-labelledby="packages-heading">
 <div class="section-heading service-intro-heading">
-  <h2>Compare packages</h2>
+  <h2 id="packages-heading">Compare packages</h2>
   <p>Choose a service to compare its complete package lineup, or use the mixed-service comparison below to compare photography, videography and bundle packages.</p>
 </div>
 
@@ -820,7 +824,7 @@ select:focus,input:focus {outline:2px solid #ffbc4f;outline-offset:1px}
       <table class="quote-table bundle-table">
         <thead><tr>
           <th class="feature" aria-label="Package options"></th>
-          <th class="package-heading"><h3>Customized Bundle</h3><span class="starting">Starting at</span><span class="price">$500</span></th>
+          <th class="package-heading"><h3>Customized Bundle</h3><span class="starting">build your own package</span><span class="price">$500+</span></th>
           <th class="package-heading"><h3>Half-Day Bundle</h3><span class="starting">Starting at</span><span class="price">$2,200</span></th>
           <th class="package-heading"><h3>Full-Day Bundle</h3><span class="starting">Starting at</span><span class="price">$3,200</span></th>
           <th class="package-heading"><h3>Multi-Event Bundle</h3><span class="starting">Starting at / event</span><span class="price">$2,500</span></th>
@@ -1183,9 +1187,11 @@ select:focus,input:focus {outline:2px solid #ffbc4f;outline-offset:1px}
 
 </div>
 
-<section class="universal-comparison" id="universalComparison">
+</section>
+
+<section class="quote-section universal-comparison" id="universalComparison" aria-labelledby="comparison-heading">
   <div class="section-heading">
-    <h2>Compare packages across services</h2>
+    <h2 id="comparison-heading">Compare packages across services</h2>
     <p>Choose up to three packages and adjust every available option directly in the comparison.</p>
   </div>
   <p id="comparisonStatus" class="cell-note" role="status" aria-live="polite"></p>
@@ -1207,8 +1213,9 @@ select:focus,input:focus {outline:2px solid #ffbc4f;outline-offset:1px}
   <p class="universal-note">Each column is independently editable. Permit and travel fees are shared and update automatically.</p>
 </section>
 
+<section class="quote-section permits-travel-section" aria-labelledby="permits-travel-heading">
 <div class="section-heading">
-  <h2>Location & travel</h2>
+  <h2 id="permits-travel-heading">Permits &amp; travel</h2>
   <p>These costs are calculated separately from your photography package. Enable either option to add it to the comparison totals.</p>
 </div>
 
@@ -1222,7 +1229,7 @@ select:focus,input:focus {outline:2px solid #ffbc4f;outline-offset:1px}
   <div class="fee-content" id="permitContent" hidden>
     <p>Select the location that applies to your shoot. Listed amounts include the permit and licensing fees charged for the location.</p>
     <div class="location-list">
-      <div class="location-choice"><label><input type="radio" name="location" value="0" data-name="No location selected"> No location selected</label><span class="fee">$0</span></div>
+      <div class="location-choice"><label><input type="radio" name="location" value="0" data-name="No permit fee for selected location"> No permit fee for selected location</label><span class="fee">$0</span></div>
       <div class="location-choice"><label><input type="radio" name="location" value="180" data-name="Town of Canmore"> Town of Canmore</label><span class="fee">$180</span></div>
       <div class="location-choice"><label><input type="radio" name="location" value="200" data-name="Town of Banff"> Town of Banff</label><span class="fee">$200</span></div>
       <div class="location-choice"><label><input type="radio" name="location" value="50" data-name="Banff National Park"> Banff National Park</label><span class="fee">$50</span></div>
@@ -1232,8 +1239,8 @@ select:focus,input:focus {outline:2px solid #ffbc4f;outline-offset:1px}
       <div class="location-choice"><label><input type="radio" name="location" value="25" data-name="Sheep River Provincial Park"> Sheep River Provincial Park</label><span class="fee">$25</span></div>
       <div class="location-choice"><label><input type="radio" name="location" value="250" data-name="Lougheed House"> Lougheed House</label><span class="fee">$250</span></div>
       <div class="location-choice"><label><input type="radio" name="location" value="350" data-name="The Dorian Hotel"> The Dorian Hotel</label><span class="fee">$350</span></div>
-      <div class="location-choice"><label><input type="radio" name="location" value="-1" data-name="Fairmont Palliser"> Fairmont Palliser</label><span class="fee">Custom quote</span></div>
-      <div class="location-choice"><label><input type="radio" name="location" value="-1" data-name="Fairmont Banff Springs"> Fairmont Banff Springs</label><span class="fee">Custom quote</span></div>
+
+
       <div class="location-choice"><label><input type="radio" name="location" value="-1" data-name="Other / custom venue"> Other / custom venue</label><span class="fee">Custom quote</span></div>
     </div>
     <div class="extra-surcharge" id="moraineOption" hidden>
@@ -1268,7 +1275,7 @@ select:focus,input:focus {outline:2px solid #ffbc4f;outline-offset:1px}
       <label>Additional shoot locations</label>
       <div id="additionalStops"></div>
       <button type="button" class="small-button" id="addStop">+ Add another location</button>
-      <small>Verify and confirm each address so the calculator uses the location you intended. Your starting point is kept private.</small>
+      <small>Verify and confirm each address so the calculator uses the location you intended.</small>
     </div>
     <button type="button" class="small-button" id="calculateTravel">Calculate travel fee</button>
     <div class="travel-result" aria-live="polite">
@@ -1279,6 +1286,8 @@ select:focus,input:focus {outline:2px solid #ffbc4f;outline-offset:1px}
 </section>
 
 </div>
+
+</section>
 
 <div class="bottom-note">All prices are estimates in CAD and are shown before applicable taxes. Final quotes may be adjusted after reviewing your event details and requirements.</div>
 
@@ -1335,7 +1344,7 @@ let film35Increments=1;
 let instantIncrements=1;
 let selectedStyles={social:false,bw:false,film:false,digicam:false};
 let selectedLocationFee=0;
-let selectedLocationName="No location selected";
+let selectedLocationName="No permit fee for selected location";
 let selectedLocationIsCustom=false;
 let customPermitAmount=0;
 let travelFee=0;
@@ -1717,7 +1726,116 @@ let travelRequestPending=false;
 let activeVerification=null;
 let verificationRequestPending=false;
 
+// Retry a transient network failure once. Each attempt owns its script and timer,
+// so late responses cannot overwrite a newer request or a changed address.
+const pendingTravelJsonp=new Map();
+let travelJsonpSequence=0;
+function cancelTravelJsonp(id){
+  const req=pendingTravelJsonp.get(id);
+  if(!req)return;
+  pendingTravelJsonp.delete(id);
+  window.clearTimeout(req.timer);
+  if(req.script)req.script.remove();
+  if(req.controller)req.controller.abort();
+}
+function requestTravelJsonp(id,params,timeout,onError,onRetry){
+  cancelTravelJsonp(id);
+  const req={script:null,timer:null,attempt:0,controller:null,fetching:false};
+  pendingTravelJsonp.set(id,req);
+  const isActive=()=>pendingTravelJsonp.get(id)===req;
+  const urlFor=(fresh=false)=>{
+    const query=new URLSearchParams(params);
+    // First use the original endpoint and parameter format, proven to work on the live site.
+    if(fresh)query.set("_",String(Date.now())+"-"+(++travelJsonpSequence));
+    return TRAVEL_SCRIPT_URL+"?"+query.toString();
+  };
+  function finishError(message){
+    if(!isActive())return;
+    cancelTravelJsonp(id);
+    onError(message);
+  }
+  function scriptAttempt(){
+    if(!isActive())return;
+    req.attempt++;
+    const script=document.createElement("script");
+    req.script=script;
+    script.id=id;
+    script.async=true;
+    script.src=urlFor(req.attempt>1);
+    function fail(message){
+      if(!isActive()||req.script!==script)return;
+      window.clearTimeout(req.timer);
+      script.remove();
+      req.script=null;
+      if(req.attempt===1){
+        if(onRetry)onRetry();
+        // A normal cross-origin GET can work when a browser refuses a script response.
+        if(typeof window.fetch==="function"&&typeof AbortController==="function"){
+          req.timer=window.setTimeout(fetchAttempt,350);
+        }else{
+          req.timer=window.setTimeout(scriptAttempt,650);
+        }
+      }else{
+        finishError(message);
+      }
+    }
+    script.onerror=()=>fail("The travel service could not be reached.");
+    script.onload=()=>fail("The travel service returned no usable response.");
+    req.timer=window.setTimeout(()=>fail("The travel service timed out."),timeout);
+    document.body.appendChild(script);
+  }
+  async function fetchAttempt(){
+    if(!isActive())return;
+    const controller=new AbortController();
+    req.controller=controller;
+    req.fetching=true;
+    req.timer=window.setTimeout(()=>controller.abort(),Math.min(timeout,12000));
+    try{
+      const response=await window.fetch(urlFor(),{
+        method:"GET",mode:"cors",credentials:"omit",redirect:"follow",cache:"no-store",signal:controller.signal
+      });
+      if(!response.ok)throw new Error("Web service response unavailable.");
+      const body=(await response.text()).trim();
+      if(!isActive()||req.controller!==controller)return;
+      let result;
+      if(body.startsWith("{"))result=JSON.parse(body);
+      else{
+        // Parse only the expected callback's JSON argument, never evaluate remote text.
+        const prefix=params.callback+"(";
+        const trimmed=body.replace(/;\s*$/,"").trim();
+        if(!trimmed.startsWith(prefix)||!trimmed.endsWith(")"))throw new Error("Invalid travel response.");
+        result=JSON.parse(trimmed.slice(prefix.length,-1));
+      }
+      if(!result||typeof result!=="object")throw new Error("Invalid travel response.");
+      if(isActive())window[params.callback](result);
+      return;
+    }catch(error){
+      if(!isActive()||req.controller!==controller)return;
+      window.clearTimeout(req.timer);
+      req.fetching=false;
+      req.controller=null;
+      req.timer=window.setTimeout(scriptAttempt,650);
+    }
+  }
+  scriptAttempt();
+}
+function acceptTravelJsonp(id){
+  const req=pendingTravelJsonp.get(id);
+  if(!req||(!req.script&&!req.fetching))return false;
+  // JSONP executes within the exact script element that returned it.
+  if(document.currentScript&&document.currentScript!==req.script)return false;
+  cancelTravelJsonp(id);
+  return true;
+}
+function resetTravelRequest(){
+  cancelTravelJsonp("travelJsonpScript");
+  travelRequestPending=false;
+  $("calculateTravel").disabled=false;
+  $("calculateTravel").textContent="Calculate travel fee";
+}
+
 function invalidateTravelEstimate(){
+  resetTravelRequest();
   travelCalculated=false;
   travelFee=0;
   travelStatusMessage="Locations changed. Verify and confirm them, then calculate the travel fee again.";
@@ -1746,6 +1864,11 @@ function attachLocationVerification(input, controls){
   const status=controls.querySelector(".verification-status");
 
   input.addEventListener("input",()=>{
+    if(activeVerification?.input===input){
+      cancelTravelJsonp("locationJsonpScript");
+      verificationRequestPending=false;
+      activeVerification=null;
+    }
     clearLocationConfirmation(input,controls);
     invalidateTravelEstimate();
   });
@@ -1755,23 +1878,18 @@ function attachLocationVerification(input, controls){
     if(!query){status.textContent="Enter a location first.";input.focus();return;}
     if(verificationRequestPending){status.textContent="Please wait for the current location check.";return;}
     verificationRequestPending=true;
-    activeVerification={input,controls};
+    activeVerification={input,controls,query};
     verify.disabled=true;
     verify.textContent="Checking…";
     status.textContent="Checking the address…";
     select.hidden=true;
     confirm.hidden=true;
-    const old=document.getElementById("locationJsonpScript");
-    if(old) old.remove();
-    const script=document.createElement("script");
-    script.id="locationJsonpScript";
-    script.onerror=()=>finishVerificationError("We couldn't verify this location. Please try again.");
-    const params=new URLSearchParams({callback:"handleLocationVerification",action:"resolveLocation",location:query});
-    script.src=TRAVEL_SCRIPT_URL+"?"+params.toString();
-    document.body.appendChild(script);
-    window.setTimeout(()=>{
-      if(verificationRequestPending) finishVerificationError("The location check timed out. Please try again.");
-    },25000);
+    requestTravelJsonp("locationJsonpScript",
+      {callback:"handleLocationVerification",action:"resolveLocation",location:query},
+      18000,
+      message=>finishVerificationError(message+" Please check your connection and try again."),
+      ()=>{status.textContent="Connection interrupted. Retrying address verification…";}
+    );
   });
 
   select.addEventListener("change",()=>{
@@ -1795,8 +1913,7 @@ function attachLocationVerification(input, controls){
 function finishVerificationError(message){
   if(!verificationRequestPending)return;
   verificationRequestPending=false;
-  const script=document.getElementById("locationJsonpScript");
-  if(script)script.remove();
+  cancelTravelJsonp("locationJsonpScript");
   if(activeVerification){
     const controls=activeVerification.controls;
     const verify=controls.querySelector(".verify-location");
@@ -1808,11 +1925,10 @@ function finishVerificationError(message){
 }
 
 window.handleLocationVerification=function(result){
-  if(!verificationRequestPending||!activeVerification)return;
+  if(!verificationRequestPending||!activeVerification||!acceptTravelJsonp("locationJsonpScript"))return;
   verificationRequestPending=false;
-  const script=document.getElementById("locationJsonpScript");
-  if(script)script.remove();
-  const {input,controls}=activeVerification;
+  const {input,controls,query}=activeVerification;
+  if(!input.isConnected||input.value.trim()!==query){activeVerification=null;return;}
   activeVerification=null;
   const verify=controls.querySelector(".verify-location");
   const select=controls.querySelector(".location-matches");
@@ -1867,6 +1983,11 @@ function addTravelStop(){
   remove.className="small-button";
   remove.textContent="Remove";
   remove.addEventListener("click",()=>{
+    if(activeVerification?.input===input){
+      cancelTravelJsonp("locationJsonpScript");
+      verificationRequestPending=false;
+      activeVerification=null;
+    }
     row.remove();
     invalidateTravelEstimate();
   });
@@ -1877,13 +1998,10 @@ function addTravelStop(){
 $("addStop").addEventListener("click",addTravelStop);
 
 window.handleTravelQuote=function(result){
-  const script=$("travelJsonpScript");
-  if(script) script.remove();
-  travelRequestPending=false;
-  $("calculateTravel").disabled=false;
-  $("calculateTravel").textContent="Calculate travel fee";
+  if(!travelRequestPending||!acceptTravelJsonp("travelJsonpScript"))return;
+  resetTravelRequest();
 
-  if(!result || !result.ok || typeof result.travelFee!=="number"){
+  if(!result || !result.ok || !Number.isFinite(result.travelFee)){
     travelCalculated=false;
     travelFee=0;
     travelStatusMessage=(result && result.message) || "We couldn't calculate this route. Check the confirmed locations and try again.";
@@ -1933,37 +2051,21 @@ $("calculateTravel").addEventListener("click",()=>{
   $("calculateTravel").textContent="Calculating…";
   refreshAllEstimates();
 
-  const oldScript=$("travelJsonpScript");
-  if(oldScript) oldScript.remove();
-  const script=document.createElement("script");
-  script.id="travelJsonpScript";
-  script.onerror=function(){
-    if(!travelRequestPending) return;
-    travelRequestPending=false;
-    travelCalculated=false;
-    travelFee=0;
-    travelStatusMessage="The travel calculator couldn't be reached. Please try again.";
-    $("calculateTravel").disabled=false;
-    $("calculateTravel").textContent="Calculate travel fee";
-    script.remove();
-    refreshAllEstimates();
-  };
-  const params=new URLSearchParams({callback:"handleTravelQuote",action:"travelQuote",locations:JSON.stringify(locations)});
-  script.src=TRAVEL_SCRIPT_URL+"?"+params.toString();
-  document.body.appendChild(script);
-
-  window.setTimeout(()=>{
-    if(!travelRequestPending) return;
-    travelRequestPending=false;
-    travelCalculated=false;
-    travelFee=0;
-    travelStatusMessage="The travel estimate timed out. Please try again.";
-    $("calculateTravel").disabled=false;
-    $("calculateTravel").textContent="Calculate travel fee";
-    const pendingScript=$("travelJsonpScript");
-    if(pendingScript) pendingScript.remove();
-    update();
-  },30000);
+  requestTravelJsonp("travelJsonpScript",
+    {callback:"handleTravelQuote",action:"travelQuote",locations:JSON.stringify(locations)},
+    25000,
+    message=>{
+      resetTravelRequest();
+      travelCalculated=false;
+      travelFee=0;
+      travelStatusMessage=message+" Please check your connection and try again.";
+      refreshAllEstimates();
+    },
+    ()=>{
+      travelStatusMessage="Connection interrupted. Retrying the travel estimate…";
+      refreshAllEstimates();
+    }
+  );
 });
 
 function sharedLocationSummaryLines(){
@@ -3616,6 +3718,98 @@ button:disabled,select:disabled,input:disabled {cursor:not-allowed}
   .package-heading h3 {font-size:13px}
   .package-heading .price {font-size:17px}
   .quote-table .unlimited-option button {font-size:10px;padding:6px}
+}
+
+</style>
+<style>
+
+/* Persistent masthead and visibly separated quote-builder sections. */
+html {scroll-padding-top:116px}
+.site-masthead {
+  position:sticky;top:0;z-index:50;width:100%;background:var(--black);
+  border-bottom:1px solid var(--accent);box-shadow:0 5px 16px #00000048;
+}
+.masthead-inner {
+  max-width:1600px;margin:0 auto;padding:12px 18px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  text-align:center;
+}
+.return-to-website {
+  align-self:center;display:inline-block;color:var(--accent);
+  border:1px solid var(--accent);border-radius:5px;padding:7px 12px;text-decoration:none;
+  font:700 12px/1.2 var(--subheading-font);white-space:nowrap;
+  transition:background .15s,color .15s;
+}
+.return-to-website:hover,.return-to-website:focus-visible {
+  background:var(--accent);color:var(--black);outline:2px solid var(--accent-light);outline-offset:2px;
+}
+.masthead-title {
+  margin:0;color:var(--accent);font-family:var(--heading-font);font-size:clamp(25px,5.4vw,54px);
+  font-weight:400;line-height:1.06;letter-spacing:.015em;text-align:center;
+}
+.page {padding-top:28px}
+.intro {margin:0 auto 24px}
+.intro p {max-width:650px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.75}
+.quote-section {
+  padding:clamp(16px,2.5vw,34px);margin:30px 0 0;
+  border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);min-width:0;scroll-margin-top:12px;
+}
+.package-section {background:#353226}
+.universal-comparison.quote-section {background:var(--accent);border-color:var(--accent)}
+.universal-comparison.quote-section > .section-heading h2,
+.universal-comparison.quote-section > .section-heading p,
+.universal-comparison.quote-section > #comparisonStatus,
+.universal-comparison.quote-section > .universal-note {color:var(--black)}
+.permits-travel-section {background:#353226}
+.quote-section > .section-heading {margin:0 0 20px}
+.quote-section > .section-heading h2 {margin:0 0 9px}
+.package-section .service-accordion {background:var(--paper)}
+.package-section .service-accordion > summary {background:var(--paper)}
+.package-section .service-accordion[open] > summary {background:var(--black)}
+.permits-travel-section .shared-sections {margin-top:0}
+.permits-travel-section .fee-card {background:var(--paper)}
+.quote-table .feature-title {
+  font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.35px;
+  line-height:1.35;overflow-wrap:anywhere;
+}
+.quote-table .package-heading h3 {
+  font-size:21px;font-weight:700;text-transform:uppercase;line-height:1.25;
+  overflow-wrap:anywhere;
+}
+.universal-table .feature {font-size:13px}
+.universal-table .comparison-name {font-size:15px;text-transform:uppercase}
+.quote-table .feature {hyphens:auto}
+@media(max-width:900px) {
+  .masthead-inner {padding:9px 14px;gap:7px}
+  .return-to-website {font-size:11px;padding:5px 9px}
+  .quote-section {padding:12px;margin-top:23px}
+  .quote-table .feature-title {font-size:11.5px}
+  .quote-table .package-heading h3 {font-size:16px}
+  .universal-table .comparison-name {font-size:13px}
+}
+@media(max-width:600px) {
+  html {scroll-padding-top:95px}
+  .masthead-inner {padding:8px 10px;gap:6px}
+  .masthead-title {font-size:clamp(22px,6.6vw,35px)}
+  .intro p {font-size:11px}
+  .quote-section {padding:9px 6px;margin-top:20px}
+  .quote-section > .section-heading {padding:0 6px;margin-bottom:14px}
+  .package-section .service-content {padding:8px}
+  /* Account for the new section panel padding, retaining two visible package columns. */
+  .quote-section .quote-table th:not(.feature),
+  .quote-section .quote-table td:not(.feature):not([colspan]) {
+    width:clamp(95px,calc((100vw - 126px)/2),160px)!important;
+    min-width:clamp(95px,calc((100vw - 126px)/2),160px)!important;
+    max-width:clamp(95px,calc((100vw - 126px)/2),160px)!important;
+  }
+  .quote-table .package-heading h3 {font-size:14px!important}
+  .quote-table .feature-title {font-size:10.5px;letter-spacing:0}
+  .universal-table .feature {font-size:10.5px}
+  .universal-table .comparison-name {font-size:12px}
+}
+@media(max-width:340px) {
+  .masthead-title {font-size:21px}
 }
 
 </style>
