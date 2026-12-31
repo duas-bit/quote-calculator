@@ -535,7 +535,10 @@ select:focus,input:focus {outline:2px solid #ffbc4f;outline-offset:1px}
 <header class="site-masthead">
   <div class="masthead-inner">
     <h1 class="masthead-title">dua siddiqui photography</h1>
-    <a class="return-to-website" href="https://duasiddiqui.myportfolio.com/services" target="_top">return to website →</a>
+    <div class="masthead-actions">
+      <a class="return-to-website" href="https://duasiddiqui.myportfolio.com/services" target="_top">← return to website</a>
+      <a class="return-to-website masthead-inquiry" href="https://duasiddiqui.myportfolio.com/contact" target="_top">send an inquiry →</a>
+    </div>
   </div>
 </header>
 <div class="page">
@@ -1295,6 +1298,9 @@ select:focus,input:focus {outline:2px solid #ffbc4f;outline-offset:1px}
   <h2>Package request summary</h2>
   <pre id="summaryText"></pre>
   <button class="small-button" id="copySummary">Copy summary</button>
+  <div class="summary-inquiry-row">
+    <a class="small-button summary-inquiry" href="https://duasiddiqui.myportfolio.com/contact" target="_top">send an inquiry →</a>
+  </div>
 </div>
 
 </div>
@@ -3818,6 +3824,22 @@ html {scroll-padding-top:116px}
   .masthead-title {font-size:21px}
 }
 
+</style>
+<style>
+/* Masthead navigation and package-summary inquiry */
+.masthead-title {font-size:clamp(22px,4.2vw,42px)}
+.masthead-actions {display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;max-width:100%}
+.masthead-inquiry {background:var(--accent);color:var(--black)}
+.masthead-inquiry:hover,.masthead-inquiry:focus-visible {background:var(--black);color:var(--accent)}
+.intro p,.intro p strong {font-weight:900}
+.summary-inquiry-row {margin-top:8px}
+.summary-inquiry {display:inline-block;font-family:inherit;line-height:normal;text-decoration:none;background:var(--accent);color:var(--black);border-color:var(--accent)}
+.summary-inquiry:hover,.summary-inquiry:focus-visible {background:var(--black);color:var(--accent);border-color:var(--accent)}
+@media(max-width:600px) {
+  .masthead-title {font-size:clamp(19px,5.5vw,29px)}
+  .masthead-actions {gap:6px;flex-wrap:nowrap}
+  .masthead-actions .return-to-website {font-size:clamp(10px,3.1vw,14px);padding:8px clamp(6px,2vw,12px)}
+}
 </style>
 </body>
 </html>
