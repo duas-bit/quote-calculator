@@ -550,7 +550,7 @@ select:focus,input:focus {outline:2px solid #ffbc4f;outline-offset:1px}
 <section class="quote-section package-section" aria-labelledby="packages-heading">
 <div class="section-heading service-intro-heading">
   <h2 id="packages-heading">Compare packages</h2>
-  <p>Choose a service to compare its complete package lineup, or use the mixed-service comparison below to compare photography, videography and bundle packages.</p>
+  <p>Choose a service to compare its complete package lineup, or use the mixed-service comparison below to compare packages across services.</p>
 </div>
 
 <div class="service-accordions" id="serviceAccordions">
@@ -1188,6 +1188,22 @@ select:focus,input:focus {outline:2px solid #ffbc4f;outline-offset:1px}
   </div>
 </details>
 
+<details class="service-accordion" id="contentCreationSection">
+  <summary>
+    <span class="accordion-title-wrap">
+      <span class="accordion-title">Wedding Content Creation</span>
+      <span class="keepsake-byline">by Dua's Keepsake</span>
+    </span>
+    <span class="accordion-indicator" aria-hidden="true">+</span>
+  </summary>
+  <div class="service-content">
+    <p class="service-table-note">Scroll horizontally on smaller screens to compare all four wedding content creation packages.</p>
+    <div class="table-shell">
+      <table class="quote-table content-table" id="contentCreationTable" aria-label="Wedding Content Creation package comparison"></table>
+    </div>
+  </div>
+</details>
+
 </div>
 
 </section>
@@ -1219,7 +1235,7 @@ select:focus,input:focus {outline:2px solid #ffbc4f;outline-offset:1px}
 <section class="quote-section permits-travel-section" aria-labelledby="permits-travel-heading">
 <div class="section-heading">
   <h2 id="permits-travel-heading">Permits &amp; travel</h2>
-  <p>These costs are calculated separately from your photography package. Enable either option to add it to the comparison totals.</p>
+  <p>These costs are calculated separately from your selected package. Enable either option to add it to the comparison totals.</p>
 </div>
 
 <div class="shared-sections">
@@ -1306,13 +1322,55 @@ select:focus,input:focus {outline:2px solid #ffbc4f;outline-offset:1px}
 </div>
 
 <script>
+// Brand-aware navigation, with the entry brand as the closed-section default.
+const quoteBrands={
+  photography:{
+    title:"dua siddiqui photography",
+    pageTitle:"Quote Calculator | Dua Siddiqui Photography",
+    website:"https://duasiddiqui.myportfolio.com/services",
+    inquiry:"https://duasiddiqui.myportfolio.com/contact"
+  },
+  keepsake:{
+    title:"dua's keepsake",
+    pageTitle:"Quote Calculator | Dua's Keepsake",
+    website:"https://duas-bit.github.io/duas-keepsake-content/",
+    inquiry:"https://duaskeepsake.myportfolio.com/contact"
+  }
+};
+function entryQuoteBrand(){
+  const requested=new URLSearchParams(location.search).get("brand");
+  if(requested==="keepsake"||requested==="photography")return requested;
+  try{
+    const ref=new URL(document.referrer);
+    if(ref.hostname==="duaskeepsake.myportfolio.com"||
+      (ref.hostname==="duas-bit.github.io"&&/^\/duas-keepsake-content(?:\/|$)/.test(ref.pathname)))return "keepsake";
+  }catch{}
+  return "photography";
+}
+const initialQuoteBrand=entryQuoteBrand();
+function quoteBrandForService(service){return service==="content"?"keepsake":"photography";}
+function setMastheadBrand(brand){
+  const links=quoteBrands[brand];
+  document.querySelector(".masthead-title").textContent=links.title;
+  document.querySelector(".masthead-actions .return-to-website:not(.masthead-inquiry)").href=links.website;
+  document.querySelector(".masthead-inquiry").href=links.inquiry;
+  document.title=links.pageTitle;
+}
+setMastheadBrand(initialQuoteBrand);
+let retainMastheadForComparison=false;
+
 // Keep only one service comparison expanded at a time.
-document.querySelectorAll(".service-accordion").forEach(section=>{
+const serviceAccordions=[...document.querySelectorAll(".service-accordion")];
+serviceAccordions.forEach(section=>{
   section.addEventListener("toggle",()=>{
     if(section.open){
-      document.querySelectorAll(".service-accordion").forEach(other=>{
-        if(other!==section) other.open=false;
+      retainMastheadForComparison=false;
+      serviceAccordions.forEach(other=>{
+        if(other!==section)other.open=false;
       });
+      setMastheadBrand(section.id==="contentCreationSection"?"keepsake":"photography");
+    }else if(!serviceAccordions.some(other=>other.open)&&!retainMastheadForComparison){
+      setMastheadBrand(initialQuoteBrand);
     }
   });
 });
@@ -2860,15 +2918,118 @@ document.getElementById('bUnlimitedPhotosButton').addEventListener('click',()=>{
 document.getElementById('bRushUnlimited').addEventListener('click',()=>{bundleRushUnlimited=!bundleRushUnlimited;updateBundle();});
 updateBundle();
 
+// Wedding Content Creation — four fixed collections, with selectable coverage only.
+const contentPackages={
+  prelude:{name:"The Prelude",price:300,min:2,max:4,initial:4,coverage:"2–4 hours",reel:"30–45 second highlight reel",clips:5,unseen:null,capsule:null,gallery:"Curated clip gallery",galleryTime:"Within 48 hours",stills:"10–20 cinematic stills",stillsTime:"Within 48 hours",social:null},
+  glimpse:{name:"The Glimpse",price:600,min:4,max:6,initial:6,coverage:"4–6 hours",reel:"30–45 second highlight reel",clips:10,unseen:null,capsule:null,gallery:"Curated clip gallery",galleryTime:"Within 48 hours",stills:"20–30 cinematic stills",stillsTime:"Within 48 hours",social:null},
+  story:{name:"The Story",price:800,min:6,max:8,initial:8,coverage:"6–8 hours",reel:"60-second highlight reel",clips:20,unseen:"1–3 minute Unseen Moments Film",capsule:null,gallery:"Full organized clip gallery",galleryTime:"Within 5 days",stills:"30–50 cinematic stills",stillsTime:"Within 5 days",social:"3 trendy TikTok/Reels"},
+  legacy:{name:"The Legacy",price:1000,min:8,max:12,initial:8,coverage:"8+ hours",reel:"90-second highlight reel",clips:30,unseen:"3–5 minute Unseen Moments Film",capsule:"2–5 minute Time Capsule",gallery:"Full clip gallery",galleryTime:"Within 7 days",stills:"50–100 cinematic stills",stillsTime:"Within 7 days",social:"6 trendy TikTok/Reels"}
+};
+const contentKeys=Object.keys(contentPackages);
+const contentState=Object.fromEntries(contentKeys.map(key=>[key,contentPackages[key].initial]));
+const contentFields=[
+  "24 Hour Memory Drop","Unseen Moments Film","Time Capsule",
+  "Clip Gallery","Cinematic Stills","Trendy TikTok/Reels"
+];
+const contentDescriptions={
+  "24 Hour Memory Drop":"Next-day delivery of a highlight reel and a selection of the best raw clips captured.",
+  "Unseen Moments Film":"A compilation of all the moments that went unnoticed.",
+  "Time Capsule":"An audio compilation of family, friends, and guest messages, layered with moments of the event recorded on an early-2000s camcorder.",
+  "Cinematic Stills":"Photographs captured with a professional compact camera and edited in your style of choice: digicam, disposable film, or Polaroid."
+};
+function contentCoverageLabel(key){
+  return (key==="legacy"&&contentState[key]===12?"12+":contentState[key])+" hours";
+}
+function contentDeliverables(key){
+  const p=contentPackages[key];
+  // Each row contains its included deliverables and the applicable delivery time.
+  return {
+    "24 Hour Memory Drop":{items:[p.reel,p.clips+" of the best raw clips captured"],time:"Next-day delivery"},
+    "Unseen Moments Film":{items:p.unseen?[p.unseen]:[],time:p.unseen?"Within 48 hours":""},
+    "Time Capsule":{items:p.capsule?[p.capsule]:[],time:p.capsule?"Within 7 days":""},
+    "Clip Gallery":{items:[p.gallery],time:p.galleryTime},
+    "Cinematic Stills":{items:[p.stills],time:p.stillsTime},
+    "Trendy TikTok/Reels":{items:p.social?[p.social]:[],time:p.social?p.galleryTime:""}
+  };
+}
+function contentDeliverableCell(deliverable){
+  if(!deliverable.items.length)return '<span class="not-included">—</span>';
+  return '<div class="content-deliverables">'+deliverable.items.map(item=>'<div class="included">✓ '+item+'</div>').join("")+'</div><div class="cell-note content-delivery-time">'+deliverable.time+'</div>';
+}
+function contentTotal(key){return contentPackages[key].price+permitFee()+activeTravelFee();}
+function buildContentTable(){
+  const row=(name,description,cell)=>'<tr><td class="feature"><div class="feature-title">'+name+'</div>'+
+    (description?'<div class="feature-description">'+description+'</div>':'')+'</td>'+
+    contentKeys.map(key=>'<td>'+cell(key)+'</td>').join("")+'</tr>';
+  $("contentCreationTable").innerHTML='<thead><tr><th class="feature">Package details</th>'+
+    contentKeys.map(key=>{
+      const p=contentPackages[key];
+      return '<th class="package-heading" scope="col"><h3>'+p.name+'</h3><span class="starting">Fixed package price</span><span class="price">'+money(p.price).replace(/\.00$/,"")+'</span></th>';
+    }).join("")+'</tr></thead><tbody>'+
+    row("Coverage","Coverage duration",key=>{
+      const p=contentPackages[key];
+      return '<div class="cell-note">'+p.coverage+'</div><div class="counter content-coverage-counter">'+
+        '<button type="button" data-content-counter="'+key+'" data-content-step="-1" aria-label="Decrease '+p.name+' coverage">−</button>'+
+        '<strong id="contentHours_'+key+'" aria-live="polite"></strong>'+
+        '<button type="button" data-content-counter="'+key+'" data-content-step="1" aria-label="Increase '+p.name+' coverage">+</button></div>';
+    })+
+    contentFields.map(field=>row(field,contentDescriptions[field],key=>contentDeliverableCell(contentDeliverables(key)[field]))).join("")+
+    '<tr class="total-row"><td class="feature"><div class="feature-title">Estimated package total</div><div class="feature-description">Before applicable taxes</div></td>'+
+    contentKeys.map(key=>'<td><div class="total-amount" id="contentTotal_'+key+'"></div><div class="total-caption" id="contentBreakdown_'+key+'"></div>'+
+      '<button type="button" class="request-button" data-content-request="'+key+'">REQUEST THIS PACKAGE</button>'+
+      '<button type="button" class="compare-button" data-compare-service="content" data-compare-package="'+key+'">COMPARE THIS WITH OTHER OPTIONS</button></td>').join("")+
+    '</tr></tbody>';
+}
+function updateContent(){
+  contentKeys.forEach(key=>{
+    const p=contentPackages[key];
+    $("contentHours_"+key).textContent=contentCoverageLabel(key);
+    document.querySelectorAll('#contentCreationSection [data-content-counter="'+key+'"]').forEach(button=>{
+      button.disabled=Number(button.dataset.contentStep)<0?contentState[key]<=p.min:contentState[key]>=p.max;
+    });
+    $("contentTotal_"+key).textContent=money(contentTotal(key));
+    $("contentBreakdown_"+key).textContent=["Package "+money(p.price),"Permit "+money(permitFee()),"Travel "+money(activeTravelFee())].join(" • ");
+  });
+}
+function buildContentRequestSummary(key){
+  const p=contentPackages[key];
+  const lines=["WEDDING CONTENT CREATION PACKAGE REQUEST","Dua's Keepsake","", "Package: "+p.name,"Coverage: "+contentCoverageLabel(key),"Package price: "+money(p.price),"","INCLUDED IN PACKAGE"];
+  Object.entries(contentDeliverables(key)).forEach(([field,deliverable])=>{
+    if(!deliverable.items.length)return;
+    lines.push(field+" — "+deliverable.time);
+    deliverable.items.forEach(item=>lines.push("✓ "+item));
+    if(field==="Unseen Moments Film"||field==="Time Capsule"||field==="Cinematic Stills")lines.push(contentDescriptions[field]);
+  });
+  lines.push(...sharedLocationSummaryLines(),"","ESTIMATED PACKAGE TOTAL: "+money(contentTotal(key)));
+  return lines;
+}
+buildContentTable();
+$("contentCreationSection").addEventListener("click",event=>{
+  const button=event.target.closest("button[data-content-counter],button[data-content-request]");
+  if(!button||button.disabled)return;
+  if(button.hasAttribute("data-content-request")){
+    showPackageRequest(buildContentRequestSummary(button.dataset.contentRequest),"content");
+    return;
+  }
+  const key=button.dataset.contentCounter,p=contentPackages[key];
+  contentState[key]=Math.min(p.max,Math.max(p.min,contentState[key]+Number(button.dataset.contentStep)));
+  updateContent();
+});
+updateContent();
+
 // Universal three-option comparison. Each option stores an independent configuration;
 // permit and travel remain live across every saved quote.
 const comparisonServices={
   photo:{name:"Photography",section:"photographySection",prefix:""},
   video:{name:"Videography",section:"videographySection",prefix:"v"},
-  bundle:{name:"Photography + Videography",section:"bundleSection",prefix:"b"}
+  bundle:{name:"Photography + Videography",section:"bundleSection",prefix:"b"},
+  content:{name:"Wedding Content Creation",section:"contentCreationSection",prefix:"content"}
 };
 const comparisonTypes={custom:"Customized",half:"Half-Day",full:"Full-Day",multi:"Multi-Event"};
 const comparisonKeys=Object.keys(comparisonTypes);
+function comparisonPackageTypes(service){
+  return service==="content"?Object.fromEntries(contentKeys.map(key=>[key,contentPackages[key].name])):comparisonTypes;
+}
 const comparisonFields=[
   "Coverage","Number of edited photos","Main video edit","Cinematic trailer","Highlight reel",
   "Package-specific inclusions","Second shooters","Photobook / USB","35mm film",
@@ -2889,6 +3050,7 @@ function comparisonControlList(service){
 }
 
 function captureConfiguration(service){
+  if(service==="content")return {state:copyConfiguration(contentState),controls:[],rush:{}};
   const config={
     controls:comparisonControlList(service).map(el=>({checked:el.checked,value:el.value})),
     rush:{}
@@ -2907,6 +3069,11 @@ function captureConfiguration(service){
 
 function restoreConfiguration(service,config){
   const state=copyConfiguration(config.state);
+  if(service==="content"){
+    Object.assign(contentState,state);
+    updateContent();
+    return;
+  }
   if(service==="photo"){
     Object.assign(packageState,state.packageState);
     ({coverageIndex,rushEnabled,rushPhotoCount,rushUnlimited,rushTurnaround,film35Increments,instantIncrements,selectedStyles}=state);
@@ -2957,10 +3124,19 @@ function comparisonMoneyNumber(text){
   return match?Number(match[1].replace(/,/g,"")):0;
 }
 function comparisonTitle(service,key){
+  if(service==="content")return contentPackages[key].name;
   return comparisonTypes[key]+" "+(key!=="custom"&&service!=="bundle"?"Wedding ":"")+(service==="bundle"?"Bundle":comparisonServices[service].name);
 }
 
 function collectComparison(service,key){
+  if(service==="content"){
+    const p=contentPackages[key];
+    const rows={"Coverage":contentCoverageLabel(key)};
+    Object.entries(contentDeliverables(key)).forEach(([field,deliverable])=>{
+      rows[field]=deliverable.items.length?deliverable.items.join("\n")+"\n"+deliverable.time:"—";
+    });
+    return {service,key,title:p.name,config:captureConfiguration(service),rows,subtotal:p.price,items:["Package "+money(p.price)]};
+  }
   const prefix=comparisonPrefix(service,key);
   const lines=$(prefix+"Breakdown").textContent.split(" • ").map(x=>x.trim()).filter(Boolean);
   const matching=regex=>lines.filter(line=>regex.test(line)).join("\n");
@@ -3015,6 +3191,7 @@ function buildComparisonHeaders(){
         <option value="photo">Photography</option>
         <option value="video">Videography</option>
         <option value="bundle">Photography + Videography</option>
+        <option value="content">Wedding Content Creation</option>
       </select>
       <label for="comparisonPackage${i}">Package type</label>
       <select id="comparisonPackage${i}" disabled><option value="">Choose package type</option>
@@ -3112,7 +3289,7 @@ function buildComparisonColumn(slot,index){
   return withComparisonConfiguration(slot,section=>{
     const fragments={};
     const key=slot.key,service=slot.service;
-    const packageIndex=comparisonKeys.indexOf(key)+1;
+    const packageIndex=(service==="content"?contentKeys:comparisonKeys).indexOf(key)+1;
     const add=(field,source,children=false)=>{
       if(!source)return;
       const box=fragments[field]||(fragments[field]=document.createElement("div"));
@@ -3121,6 +3298,13 @@ function buildComparisonColumn(slot,index){
       if(children)box.append(...cloned.childNodes);
       else box.append(cloned);
     };
+    if(service==="content"){
+      ["Coverage",...contentFields].forEach(field=>{
+        const row=comparisonRow(section,[field.toLowerCase()]);
+        if(row)add(field,row.cells[packageIndex],true);
+      });
+      return fragments;
+    }
     const aliases={
       "Coverage":["coverage"],
       "Number of edited photos":["number of edited photos"],
@@ -3194,8 +3378,15 @@ $("comparisonRows").addEventListener("change",event=>{
 function renderComparison(){
   comparisonSlots.forEach((slot,i)=>{
     $("comparisonService"+i).value=comparisonSelection[i];
-    $("comparisonPackage"+i).disabled=!comparisonSelection[i];
-    $("comparisonPackage"+i).value=slot?.key||"";
+    const packageSelect=$("comparisonPackage"+i);
+    const service= comparisonSelection[i];
+    if(packageSelect.dataset.service!==service){
+      packageSelect.replaceChildren(new Option("Choose package type",""));
+      if(service)Object.entries(comparisonPackageTypes(service)).forEach(([key,name])=>packageSelect.add(new Option(name,key)));
+      packageSelect.dataset.service=service;
+    }
+    packageSelect.disabled=!service;
+    packageSelect.value=slot?.key||"";
     $("comparisonName"+i).textContent=slot?.title||"";
     $("comparisonClear"+i).hidden=!slot&&!comparisonSelection[i];
   });
@@ -3203,14 +3394,23 @@ function renderComparison(){
   tbody.replaceChildren();
   if(!comparisonSlots.some(Boolean))return;
   const liveColumns=comparisonSlots.map((slot,i)=>slot?buildComparisonColumn(slot,i):null);
-  const labels=[...comparisonFields,"Package subtotal","Permit","Travel","Estimated package total"];
+  const hasContent=comparisonSlots.some(slot=>slot?.service==="content");
+  const hasOther=comparisonSlots.some(slot=>slot&&slot.service!=="content");
+  const labels=[...(hasOther?comparisonFields:["Coverage"]),...(hasContent?contentFields:[]),"Package subtotal","Permit","Travel","Estimated package total"];
   labels.forEach(label=>{
     const tr=document.createElement("tr");
     if(label==="Estimated package total")tr.className="total-row";
     const feature=document.createElement("td");
     feature.className="feature";
     const title=document.createElement("div");title.className="feature-title";title.textContent=label;
-    feature.appendChild(title);tr.appendChild(feature);
+    feature.appendChild(title);
+    if(contentDescriptions[label]){
+      const description=document.createElement("div");
+      description.className="feature-description";
+      description.textContent=contentDescriptions[label];
+      feature.appendChild(description);
+    }
+    tr.appendChild(feature);
     comparisonSlots.forEach((slot,i)=>{
       const td=document.createElement("td");td.className="comparison-cell";
       if(!slot)td.textContent="—";
@@ -3223,7 +3423,7 @@ function renderComparison(){
         request.type="button";request.className="request-button";request.textContent="REQUEST THIS PACKAGE";
         request.addEventListener("click",()=>{
           const lines=withComparisonConfiguration(slot,()=>buildServiceRequestSummary(slot.service,slot.key));
-          showPackageRequest(lines);
+          showPackageRequest(lines,slot.service);
         });
         const detail=document.createElement("div");
         detail.className="total-caption";
@@ -3232,7 +3432,7 @@ function renderComparison(){
       }else if(liveColumns[i]?.[label]){
         td.append(liveColumns[i][label]);
         // Show the current cost alongside the same controls used in the service table.
-        if(label!=="Package-specific inclusions" && slot.rows[label] && slot.rows[label]!=="—"){
+        if(slot.service!=="content" && label!=="Package-specific inclusions" && slot.rows[label] && slot.rows[label]!=="—"){
           const detail=document.createElement("div");
           detail.className="comparison-line-price";
           detail.textContent=slot.rows[label];
@@ -3254,6 +3454,9 @@ function saveComparison(slot,index){
   pendingComparison=null;
   $("comparisonReplace").hidden=true;
   restoreConfiguration(slot.service,comparisonDefaults[slot.service]);
+  // Closing the section to show the saved comparison should keep its active brand.
+  retainMastheadForComparison=true;
+  setMastheadBrand(quoteBrandForService(slot.service));
   $(comparisonServices[slot.service].section).open=false;
   renderComparison();
   comparisonStatus(slot.title+" saved as option "+(index+1)+". Service selections reset for your next quote.");
@@ -3616,6 +3819,13 @@ refreshAllEstimates=function(){
 };
 updateBrand();
 
+// Keep all four content-creation totals synchronized with the shared permit/travel fees.
+const refreshBeforeContent=refreshAllEstimates;
+refreshAllEstimates=function(){
+  refreshBeforeContent();
+  updateContent();
+};
+
 
 // One request formatter for the Photography, Videography, Bundle and saved
 // comparison packages. Quoted charges come from their actual calculated totals.
@@ -3624,6 +3834,7 @@ function requestChargeAmount(line){
   return match?Number(match[1].replace(/,/g,"")):0;
 }
 function buildServiceRequestSummary(service,key){
+  if(service==="content")return buildContentRequestSummary(key);
   const prefix=comparisonPrefix(service,key);
   const header=service==="photo"?"PHOTOGRAPHY PACKAGE REQUEST":service==="video"?"VIDEOGRAPHY PACKAGE REQUEST":"PHOTOGRAPHY + VIDEOGRAPHY BUNDLE REQUEST";
   const lines=[header,"",`Package: ${comparisonTitle(service,key)}`];
@@ -3649,7 +3860,8 @@ function buildServiceRequestSummary(service,key){
   lines.push(...sharedLocationSummaryLines(),"","ESTIMATED PACKAGE TOTAL: "+$(prefix+"Total").textContent);
   return lines;
 }
-function showPackageRequest(lines){
+function showPackageRequest(lines,service="photo"){
+  document.querySelector(".summary-inquiry").href=quoteBrands[quoteBrandForService(service)].inquiry;
   $("summaryText").textContent=lines.join("\n");
   $("copySummary").textContent="Copy summary";
   $("requestSummary").style.display="block";
@@ -3659,7 +3871,7 @@ document.querySelectorAll("[data-request],[data-vrequest],[data-brequest]").forE
   button.addEventListener("click",()=>{
     const service=button.hasAttribute("data-request")?"photo":button.hasAttribute("data-vrequest")?"video":"bundle";
     const key=service==="photo"?button.dataset.request:service==="video"?button.dataset.vrequest.slice(1).toLowerCase():button.dataset.brequest;
-    showPackageRequest(buildServiceRequestSummary(service,key));
+    showPackageRequest(buildServiceRequestSummary(service,key),service);
   });
 });
 
@@ -3839,6 +4051,21 @@ html {scroll-padding-top:116px}
   .masthead-title {font-size:clamp(19px,5.5vw,29px)}
   .masthead-actions {gap:6px;flex-wrap:nowrap}
   .masthead-actions .return-to-website {font-size:clamp(10px,3.1vw,14px);padding:8px clamp(6px,2vw,12px)}
+}
+</style>
+<style>
+/* Wedding Content Creation inherits the existing quote-builder palette and column layout. */
+.keepsake-byline {font-family:var(--subheading-font);font-size:11px;color:var(--accent);font-style:italic;line-height:1.3}
+.content-coverage-counter {margin:8px 0 0}
+.content-coverage-counter strong {min-width:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.content-coverage-counter button:disabled {opacity:.4}
+.content-deliverables {display:grid;gap:5px}
+.content-delivery-time {margin-top:7px}
+@media(max-width:600px){
+  .keepsake-byline {font-size:10px}
+  .content-coverage-counter {gap:3px}
+  .content-coverage-counter button {width:21px;height:21px;flex-basis:21px}
+  .content-coverage-counter strong {white-space:normal;font-size:10px}
 }
 </style>
 </body>
